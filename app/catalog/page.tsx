@@ -1,37 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import SearchBar from "../../components/SearchBar";
 import BookCard from "../../components/BookCard";
+import BookSkeleton from "../../components/BookSkeleton";
 import Button from "../../components/Button";
+import booksData from "../../data/books.json";
 
-const initialBooks = [
-  { id: 1, title: "Death Note", author: "Tsugumi Ohba & Takeshi Obata", category: "Thriller Psikologis", isAvailable: true },
-  { id: 2, title: "Demon Slayer", author: "Koyoharu Gotouge", category: "Aksi Fantasi", isAvailable: false },
-  { id: 3, title: "Firefly Wedding", author: "Oreco Tachibana", category: "Romansa Fantasi", isAvailable: true },
-  { id: 4, title: "Horimiya", author: "HERO & Daisuke Hagiwara", category: "Romansa Sekolah", isAvailable: true },
-  { id: 5, title: "Tokyo Ghoul", author: "Sui Ishida", category: "Horor Gelap", isAvailable: false },
-  { id: 6, title: "Chainsaw Man", author: "Tatsuki Fujimoto", category: "Aksi Horor", isAvailable: true },
-];
+interface Book {
+  id: number;
+  title: string;
+  author: string;
+  category: string;
+  isAvailable: boolean;
+}
 
 export default function CatalogPage() {
-  const [filteredBooks, setFilteredBooks] = useState(initialBooks);
+  const [books, setBooks] = useState<Book[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [query, setQuery] = useState("");
 
-  const handleSearch = (query: string) => {
-    if (!query) {
-      setFilteredBooks(initialBooks);
-      return;
-    }
+  useEffect(() => {
+    // Simulasi delay pengambilan data asynchronous (600 ms)
+    const timer = setTimeout(() => {
+      setBooks(booksData);
+      setIsLoading(false);
+    }, 600);
 
-    // Menyaring berdasarkan masukan yang sudah dinormalisasi
-    const results = initialBooks.filter(
-      (book) =>
-        book.title.toLowerCase().includes(query) ||
-        book.author.toLowerCase().includes(query) ||
-        book.category.toLowerCase().includes(query)
-    );
-    setFilteredBooks(results);
-  };
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Penyaringan dari masukan pencarian (sudah dinormalisasi oleh SearchBar)
+  const filteredBooks = books.filter(
+    (book) =>
+      book.title.toLowerCase().includes(query) ||
+      book.author.toLowerCase().includes(query) ||
+      book.category.toLowerCase().includes(query)
+  );
 
   return (
     <main className="text-gray-900">
@@ -42,13 +47,22 @@ export default function CatalogPage() {
         </div>
 
         <p className="text-gray-700">
-          Gunakan kolom pencarian di bawah untuk menemukan koleksi manga.
+          Koleksi dimuat secara dinamis dengan umpan balik visual sesuai Doherty Threshold.
         </p>
 
-        <SearchBar onSearchChange={handleSearch} />
+        <SearchBar onSearchChange={setQuery} />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8">
-          {filteredBooks.length > 0 ? (
+        <div
+          aria-busy={isLoading}
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8"
+        >
+          {isLoading ? (
+            // Saat loading: tampilkan 4 Skeleton Screen
+            Array.from({ length: 4 }).map((_, index) => (
+              <BookSkeleton key={index} />
+            ))
+          ) : filteredBooks.length > 0 ? (
+            // Setelah selesai: render data nyata dari books.json dengan .map()
             filteredBooks.map((book) => (
               <BookCard
                 key={book.id}
