@@ -1,4 +1,3 @@
-
 import Button from "./Button";
 
 interface BookCardProps {
@@ -15,25 +14,25 @@ export default function BookCard({
   isAvailable
 }: BookCardProps) {
   return (
-    <div className="border rounded-lg p-5 shadow-sm">
+    <div className="flex flex-col bg-white border border-gray-300 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow">
 
-      <span className="text-xs font-semibold text-blue-600">
+      <span className="self-start text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-1 rounded">
         {category}
       </span>
 
-      <h3 className="text-lg font-bold mt-2">
+      <h3 className="text-lg font-bold text-gray-900 mt-2 mb-1">
         {title}
       </h3>
 
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-gray-700 mb-4">
         Penulis: {author}
       </p>
 
-      <div className="flex justify-between items-center">
-        <span className={`text-xs px-2 py-1 rounded ${
+      <div className="flex justify-between items-center border-t border-gray-100 pt-3 mt-auto">
+        <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
           isAvailable
-            ? "bg-green-100 text-green-800"
-            : "bg-red-100 text-red-800"
+            ? "bg-green-800 text-white"
+            : "bg-red-800 text-white"
         }`}>
           {isAvailable ? "Tersedia" : "Dipinjam"}
         </span>
