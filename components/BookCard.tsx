@@ -5,16 +5,32 @@ interface BookCardProps {
   author: string;
   category: string;
   isAvailable: boolean;
+  cover?: string;
 }
 
 export default function BookCard({
   title,
   author,
   category,
-  isAvailable
+  isAvailable,
+  cover
 }: BookCardProps) {
   return (
     <div className="flex flex-col bg-white border border-gray-300 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow">
+      {/* Cover: blok gelap + huruf awal sebagai cadangan jika gambar belum ada */}
+      <div className="relative aspect-[2/3] mb-4 rounded-md overflow-hidden bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
+        <span aria-hidden="true" className="text-6xl font-extrabold text-white/80">
+          {title.charAt(0)}
+        </span>
+        {cover && (
+          <div
+            role="img"
+            aria-label={`Cover of ${title}`}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url('${cover}')` }}
+          />
+        )}
+      </div>
 
       <span className="self-start text-xs font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-1 rounded">
         {category}
@@ -25,7 +41,7 @@ export default function BookCard({
       </h3>
 
       <p className="text-sm text-gray-700 mb-4">
-        Penulis: {author}
+        Author: {author}
       </p>
 
       <div className="flex justify-between items-center border-t border-gray-100 pt-3 mt-auto">
@@ -34,14 +50,13 @@ export default function BookCard({
             ? "bg-green-800 text-white"
             : "bg-red-800 text-white"
         }`}>
-          {isAvailable ? "Tersedia" : "Dipinjam"}
+          {isAvailable ? "Available" : "Borrowed"}
         </span>
 
         <Button
-          label={isAvailable ? "Pinjam E-Book" : "Reservasi"}
+          label={isAvailable ? "Borrow E-Book" : "Reserve"}
         />
       </div>
-
     </div>
   );
 }

@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import SearchBar from "../../components/SearchBar";
 import BookCard from "../../components/BookCard";
 import BookSkeleton from "../../components/BookSkeleton";
-import Button from "../../components/Button";
 import booksData from "../../data/books.json";
 
 interface Book {
@@ -13,6 +12,7 @@ interface Book {
   author: string;
   category: string;
   isAvailable: boolean;
+  cover: string;
 }
 
 export default function CatalogPage() {
@@ -21,16 +21,14 @@ export default function CatalogPage() {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    // Simulasi delay pengambilan data asynchronous (600 ms)
+    // Simulated data-fetch delay (600 ms)
     const timer = setTimeout(() => {
       setBooks(booksData);
       setIsLoading(false);
     }, 600);
-
     return () => clearTimeout(timer);
   }, []);
 
-  // Penyaringan dari masukan pencarian (sudah dinormalisasi oleh SearchBar)
   const filteredBooks = books.filter(
     (book) =>
       book.title.toLowerCase().includes(query) ||
@@ -40,29 +38,36 @@ export default function CatalogPage() {
 
   return (
     <main className="text-gray-900">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-wrap justify-between items-center gap-3 mb-2">
-          <h1 className="text-2xl font-bold text-gray-900">Katalog Digital</h1>
-          <Button label="Jelajahi Koleksi" variant="secondary" />
+      <section className="bg-slate-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Digital Catalog
+          </h1>
+          <p className="mt-3 text-slate-300 max-w-2xl">
+            Browse the full Manga Vault collection. Type a title, author, or
+            genre and the results filter as you type.
+          </p>
         </div>
+      </section>
 
-        <p className="text-gray-700">
-          Koleksi dimuat secara dinamis dengan umpan balik visual sesuai Doherty Threshold.
-        </p>
-
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <SearchBar onSearchChange={setQuery} />
+
+        <p aria-live="polite" className="text-sm text-gray-700 text-center -mt-2">
+          {isLoading
+            ? "Loading collection..."
+            : `Showing ${filteredBooks.length} of ${books.length} titles`}
+        </p>
 
         <div
           aria-busy={isLoading}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-8"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-6"
         >
           {isLoading ? (
-            // Saat loading: tampilkan 4 Skeleton Screen
             Array.from({ length: 4 }).map((_, index) => (
               <BookSkeleton key={index} />
             ))
           ) : filteredBooks.length > 0 ? (
-            // Setelah selesai: render data nyata dari books.json dengan .map()
             filteredBooks.map((book) => (
               <BookCard
                 key={book.id}
@@ -70,6 +75,7 @@ export default function CatalogPage() {
                 author={book.author}
                 category={book.category}
                 isAvailable={book.isAvailable}
+                cover={book.cover}
               />
             ))
           ) : (
@@ -77,7 +83,7 @@ export default function CatalogPage() {
               role="status"
               className="col-span-full text-center py-12 text-gray-700 bg-white border border-gray-300 rounded-lg"
             >
-              Manga yang Anda cari tidak ditemukan. Coba kata kunci lain.
+              No manga found. Try a different keyword.
             </div>
           )}
         </div>

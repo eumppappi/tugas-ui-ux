@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navItems = [
-  { label: "Beranda", href: "/" },
-  { label: "Katalog Digital", href: "/catalog" },
-  { label: "Profil & Layanan", href: "/about" },
-  { label: "Kontak & Bantuan", href: "/contact" },
+  { label: "Home", href: "/" },
+  { label: "Digital Catalog", href: "/catalog" },
+  { label: "About & Services", href: "/about" },
+  { label: "Contact & Help", href: "/contact" },
 ];
 
 export default function Header() {
@@ -23,7 +23,7 @@ export default function Header() {
           Manga Vault
         </Link>
 
-        <nav aria-label="Navigasi utama" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (

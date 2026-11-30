@@ -3,42 +3,64 @@
     "id": 1,
     "title": "Death Note",
     "author": "Tsugumi Ohba & Takeshi Obata",
-    "category": "Thriller Psikologis",
-    "isAvailable": true
+    "category": "Psychological Thriller",
+    "isAvailable": true,
+    "cover": "/covers/death-note.jpg"
   },
   {
     "id": 2,
     "title": "Demon Slayer",
     "author": "Koyoharu Gotouge",
-    "category": "Aksi Fantasi",
-    "isAvailable": false
+    "category": "Action Fantasy",
+    "isAvailable": false,
+    "cover": "/covers/demon-slayer.jpg"
   },
   {
     "id": 3,
     "title": "Firefly Wedding",
     "author": "Oreco Tachibana",
-    "category": "Romansa Fantasi",
-    "isAvailable": true
+    "category": "Fantasy Romance",
+    "isAvailable": true,
+    "cover": "/covers/firefly-wedding.jpg"
   },
   {
     "id": 4,
     "title": "Horimiya",
     "author": "HERO & Daisuke Hagiwara",
-    "category": "Romansa Sekolah",
-    "isAvailable": true
+    "category": "School Romance",
+    "isAvailable": true,
+    "cover": "/covers/horimiya.jpg"
   },
   {
     "id": 5,
     "title": "Tokyo Ghoul",
     "author": "Sui Ishida",
-    "category": "Horor Gelap",
-    "isAvailable": false
+    "category": "Dark Horror",
+    "isAvailable": false,
+    "cover": "/covers/tokyo-ghoul.jpg"
   },
   {
     "id": 6,
     "title": "Chainsaw Man",
     "author": "Tatsuki Fujimoto",
-    "category": "Aksi Horor",
-    "isAvailable": true
+    "category": "Action Horror",
+    "isAvailable": true,
+    "cover": "/covers/chainsaw-man.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Attack on Titan",
+    "author": "Hajime Isayama",
+    "category": "Dark Fantasy",
+    "isAvailable": true,
+    "cover": "/covers/attack-on-titan.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Haikyuu!!",
+    "author": "Haruichi Furudate",
+    "category": "Sports",
+    "isAvailable": true,
+    "cover": "/covers/haikyu.jpg"
   }
 ]
