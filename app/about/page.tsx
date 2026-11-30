@@ -19,8 +19,8 @@ const services = [
     body: "Open any title in the built-in PDF reader and read right in your browser.",
   },
   {
-    title: "Download for Offline",
-    body: "Save a PDF to your device so you can keep reading without a connection.",
+    title: "Distraction-Free Reader",
+    body: "A clean built-in reader keeps you focused on the pages, with no extra apps or tabs.",
   },
   {
     title: "Catalog Search",
@@ -45,7 +45,7 @@ const faq = [
   },
   {
     q: "What format are the titles in?",
-    a: "Titles are PDF files. You can read them in the built-in reader, open them in a new tab, or download them.",
+    a: "Titles are PDF files that open inside the built-in reader on this site.",
   },
   {
     q: "Why does a title say its PDF has not been added yet?",

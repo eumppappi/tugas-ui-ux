@@ -32,13 +32,13 @@ export default function HomePage() {
     <main className="text-gray-900">
       {/* Hero */}
       <section
-        className="relative text-white bg-blue-950 bg-cover bg-center"
+        className="relative flex items-center min-h-[calc(100svh-4rem)] text-white bg-blue-950 bg-cover bg-center"
         style={{
           backgroundImage:
             "linear-gradient(90deg, rgba(23,37,84,0.92) 0%, rgba(23,37,84,0.75) 50%, rgba(23,37,84,0.35) 100%), url('/hero.jpg')",
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
           <h1 className="text-sm sm:text-base font-semibold uppercase tracking-widest text-blue-200 mb-4">
             Home
           </h1>

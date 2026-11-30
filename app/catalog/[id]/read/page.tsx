@@ -35,7 +35,7 @@ export default async function ReadPage({
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <PdfReader title={book.title} pdf={book.pdf} />
+        <PdfReader id={book.id} title={book.title} />
       </section>
     </main>
   );

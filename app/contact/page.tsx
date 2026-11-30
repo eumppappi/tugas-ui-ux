@@ -1,29 +1,42 @@
-"use client";
-
-import { useState } from "react";
+import Link from "next/link";
 
 const contacts = [
-  { title: "Email", body: "mangavault@example.com", href: "mailto:mangavault@example.com" },
-  { title: "WhatsApp", body: "0812-0000-0000", href: "https://wa.me/6281200000000" },
-  { title: "Online service", body: "The catalog is open 24 hours", href: "" },
+  {
+    title: "Email",
+    body: "mangavault@gmail.com",
+    href: "mailto:mangavault@gmail.com",
+    note: "We reply within one working day.",
+  },
+  {
+    title: "WhatsApp",
+    body: "0812-2101-2345",
+    href: "https://wa.me/6281221012345",
+    note: "Available during support hours.",
+  },
+  {
+    title: "Online service",
+    body: "Catalog open 24 hours",
+    href: "",
+    note: "Read any title in your browser, anytime.",
+  },
 ];
 
-const inputClass =
-  "w-full px-4 py-3 text-sm bg-white border border-gray-400 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600";
+const quickHelp = [
+  {
+    title: "Find a title",
+    body: "Search by title, author, or genre in the Digital Catalog.",
+    href: "/catalog",
+    cta: "Open Digital Catalog",
+  },
+  {
+    title: "Learn how it works",
+    body: "See our services, support hours, and frequently asked questions.",
+    href: "/about",
+    cta: "Open About & Services",
+  },
+];
 
 export default function ContactPage() {
-  const [sent, setSent] = useState(false);
-  const [name, setName] = useState("");
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    setName(String(data.get("name") ?? "").trim());
-    setSent(true);
-    form.reset();
-  };
-
   return (
     <main className="text-gray-900">
       <section className="bg-gradient-to-r from-blue-950 to-blue-800 text-white">
@@ -38,77 +51,51 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-5 gap-10">
-        <div className="lg:col-span-2">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Get in Touch</h2>
-          <ul className="space-y-4">
-            {contacts.map((c) => (
-              <li key={c.title} className="bg-white border border-gray-300 rounded-lg p-5 shadow-sm">
-                <p className="text-sm font-semibold text-gray-700">{c.title}</p>
-                {c.href ? (
-                  <a href={c.href} className="text-lg font-bold text-blue-800 underline hover:text-blue-900">
-                    {c.body}
-                  </a>
-                ) : (
-                  <p className="text-lg font-bold text-gray-900">{c.body}</p>
-                )}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Get in Touch</h2>
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {contacts.map((c) => (
+            <li
+              key={c.title}
+              className="bg-white border border-gray-300 rounded-lg p-6 shadow-sm"
+            >
+              <p className="text-sm font-semibold text-gray-700">{c.title}</p>
+              {c.href ? (
+                <a
+                  href={c.href}
+                  className="block mt-1 text-lg font-bold text-blue-800 underline hover:text-blue-900 break-words"
+                >
+                  {c.body}
+                </a>
+              ) : (
+                <p className="mt-1 text-lg font-bold text-gray-900">{c.body}</p>
+              )}
+              <p className="mt-3 text-sm text-gray-700">{c.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bg-gray-50 border-y border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">Quick Help</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {quickHelp.map((q) => (
+              <li
+                key={q.title}
+                className="bg-white border border-gray-300 rounded-lg p-6 shadow-sm"
+              >
+                <h3 className="text-lg font-bold text-gray-900 mb-1">{q.title}</h3>
+                <p className="text-sm text-gray-700 mb-4">{q.body}</p>
+                <Link
+                  href={q.href}
+                  className="inline-block bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition"
+                >
+                  {q.cta}
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="lg:col-span-3">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">Send a Message</h2>
-
-          {sent && (
-            <div
-              role="status"
-              className="mb-6 bg-green-50 border border-green-800 text-green-900 rounded-lg p-4"
-            >
-              Thank you{name ? `, ${name}` : ""}! We have received your message
-              and a librarian will reply shortly.
-            </div>
-          )}
-
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white border border-gray-300 rounded-lg shadow-sm p-6 space-y-5"
-          >
-            <div>
-              <label htmlFor="name" className="block text-sm font-semibold text-gray-900 mb-1">
-                Name
-              </label>
-              <input id="name" name="name" type="text" required placeholder="Your full name" className={inputClass} />
-            </div>
-
-            <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-1">
-                Email
-              </label>
-              <input id="email" name="email" type="email" required placeholder="name@email.com" className={inputClass} />
-            </div>
-
-            <div>
-              <label htmlFor="message" className="block text-sm font-semibold text-gray-900 mb-1">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={5}
-                required
-                placeholder="Write your question or title request..."
-                className={inputClass}
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-3 rounded-lg transition"
-            >
-              Send Message
-            </button>
-          </form>
         </div>
       </section>
     </main>

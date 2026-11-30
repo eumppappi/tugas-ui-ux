@@ -3,16 +3,17 @@
 import { useEffect, useState } from "react";
 
 interface PdfReaderProps {
+  id: number;
   title: string;
-  pdf: string;
 }
 
-export default function PdfReader({ title, pdf }: PdfReaderProps) {
+export default function PdfReader({ id, title }: PdfReaderProps) {
+  const src = `/api/pdf/${id}`;
   const [status, setStatus] = useState<"checking" | "ready" | "missing">("checking");
 
   useEffect(() => {
     let cancelled = false;
-    fetch(pdf, { method: "HEAD" })
+    fetch(src, { method: "HEAD" })
       .then((res) => {
         if (!cancelled) setStatus(res.ok ? "ready" : "missing");
       })
@@ -22,7 +23,7 @@ export default function PdfReader({ title, pdf }: PdfReaderProps) {
     return () => {
       cancelled = true;
     };
-  }, [pdf]);
+  }, [src]);
 
   if (status === "checking") {
     return (
@@ -40,46 +41,20 @@ export default function PdfReader({ title, pdf }: PdfReaderProps) {
         className="text-center py-16 px-6 bg-white border border-gray-300 rounded-lg"
       >
         <h2 className="text-xl font-bold text-gray-900 mb-2">
-          This PDF has not been added yet
+          This title has not been added yet
         </h2>
         <p className="text-gray-700 max-w-xl mx-auto">
-          Place the file at <code className="font-mono text-sm bg-gray-100 px-1.5 py-0.5 rounded">public{pdf}</code>{" "}
-          and refresh this page.
+          Add the PDF to the private-pdfs folder, then refresh this page.
         </p>
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="flex flex-wrap gap-3 mb-4">
-        <a
-          href={pdf}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded-lg transition"
-        >
-          Open in new tab
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        <a
-          href={pdf}
-          download
-          className="inline-block border border-gray-400 text-gray-900 hover:bg-gray-100 text-sm font-semibold px-4 py-2 rounded-lg transition"
-        >
-          Download PDF
-        </a>
-      </div>
-
-      <iframe
-        src={`${pdf}#view=FitH`}
-        title={`${title} PDF reader`}
-        className="w-full h-[80vh] bg-white border border-gray-300 rounded-lg"
-      />
-
-      <p className="text-sm text-gray-700 mt-3">
-        If the PDF does not appear on your phone, use Open in new tab.
-      </p>
-    </div>
+    <iframe
+      src={`${src}#toolbar=0&navpanes=0&view=FitH`}
+      title={`${title} reader`}
+      className="w-full h-[80vh] bg-white border border-gray-300 rounded-lg"
+    />
   );
 }
