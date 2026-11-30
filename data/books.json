@@ -4,63 +4,71 @@
     "title": "Death Note",
     "author": "Tsugumi Ohba & Takeshi Obata",
     "category": "Psychological Thriller",
-    "isAvailable": true,
-    "cover": "/covers/death-note.jpg"
+    "cover": "/covers/death-note.jpg",
+    "synopsis": "A brilliant student finds a notebook that can kill anyone whose name is written in it. Soon he is locked in a cat-and-mouse game with the world's greatest detective.",
+    "pdf": "/pdfs/death-note.pdf"
   },
   {
     "id": 2,
     "title": "Demon Slayer",
     "author": "Koyoharu Gotouge",
     "category": "Action Fantasy",
-    "isAvailable": false,
-    "cover": "/covers/demon-slayer.jpg"
+    "cover": "/covers/demon-slayer.jpg",
+    "synopsis": "After his family is slaughtered and his sister is turned into a demon, Tanjiro becomes a demon slayer in search of a cure.",
+    "pdf": "/pdfs/demon-slayer.pdf"
   },
   {
     "id": 3,
     "title": "Firefly Wedding",
     "author": "Oreco Tachibana",
     "category": "Fantasy Romance",
-    "isAvailable": true,
-    "cover": "/covers/firefly-wedding.jpg"
+    "cover": "/covers/firefly-wedding.jpg",
+    "synopsis": "A fantasy romance steeped in Japanese folklore, where love grows between two worlds.",
+    "pdf": "/pdfs/firefly-wedding.pdf"
   },
   {
     "id": 4,
     "title": "Horimiya",
     "author": "HERO & Daisuke Hagiwara",
     "category": "School Romance",
-    "isAvailable": true,
-    "cover": "/covers/horimiya.jpg"
+    "cover": "/covers/horimiya.jpg",
+    "synopsis": "Two classmates who seem like complete opposites at school discover each other's hidden sides outside of it.",
+    "pdf": "/pdfs/horimiya.pdf"
   },
   {
     "id": 5,
     "title": "Tokyo Ghoul",
     "author": "Sui Ishida",
     "category": "Dark Horror",
-    "isAvailable": false,
-    "cover": "/covers/tokyo-ghoul.jpg"
+    "cover": "/covers/tokyo-ghoul.jpg",
+    "synopsis": "A college student is changed into a half-ghoul after a near-fatal encounter and must live between the human and ghoul worlds.",
+    "pdf": "/pdfs/tokyo-ghoul.pdf"
   },
   {
     "id": 6,
     "title": "Chainsaw Man",
     "author": "Tatsuki Fujimoto",
     "category": "Action Horror",
-    "isAvailable": true,
-    "cover": "/covers/chainsaw-man.jpg"
+    "cover": "/covers/chainsaw-man.jpg",
+    "synopsis": "Denji, a poor young man who hunts devils alongside his chainsaw dog Pochita, is reborn as Chainsaw Man after a betrayal.",
+    "pdf": "/pdfs/chainsaw-man.pdf"
   },
   {
     "id": 7,
     "title": "Attack on Titan",
     "author": "Hajime Isayama",
     "category": "Dark Fantasy",
-    "isAvailable": true,
-    "cover": "/covers/attack-on-titan.jpg"
+    "cover": "/covers/attack-on-titan.jpg",
+    "synopsis": "Humanity lives behind enormous walls to survive man-eating Titans, until a breach forces Eren to fight back.",
+    "pdf": "/pdfs/attack-on-titan.pdf"
   },
   {
     "id": 8,
-    "title": "Haikyuu!!",
+    "title": "Haikyu!!",
     "author": "Haruichi Furudate",
     "category": "Sports",
-    "isAvailable": true,
-    "cover": "/covers/haikyu.jpg"
+    "cover": "/covers/haikyu.jpg",
+    "synopsis": "Short but determined, Shoyo Hinata joins his high school volleyball team and teams up with his former rival Kageyama.",
+    "pdf": "/pdfs/haikyu.pdf"
   }
 ]

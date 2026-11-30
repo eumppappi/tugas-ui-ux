@@ -3,8 +3,8 @@
 import { useState } from "react";
 
 const contacts = [
-  { title: "Email", body: "mangavault@example.com", href: "mailto:mangavault@example.com" },
-  { title: "WhatsApp", body: "0812-0000-0000", href: "https://wa.me/6281200000000" },
+  { title: "Email", body: "mangavault@gmail.com", href: "mailto:mangavault@gmail.com" },
+  { title: "WhatsApp", body: "0812-2101-2345", href: "https://wa.me/6281221012345" },
   { title: "Online service", body: "The catalog is open 24 hours", href: "" },
 ];
 
@@ -26,12 +26,12 @@ export default function ContactPage() {
 
   return (
     <main className="text-gray-900">
-      <section className="bg-slate-900 text-white">
+      <section className="bg-gradient-to-r from-blue-950 to-blue-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             Contact & Help
           </h1>
-          <p className="mt-3 text-slate-300 max-w-2xl">
+          <p className="mt-3 text-blue-100 max-w-2xl">
             Need help finding or borrowing a title? Reach out to our
             librarians. We are happy to help.
           </p>

@@ -56,12 +56,12 @@ const faq = [
 export default function AboutPage() {
   return (
     <main className="text-gray-900">
-      <section className="bg-slate-900 text-white">
+      <section className="bg-gradient-to-r from-blue-950 to-blue-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             About & Services
           </h1>
-          <p className="mt-3 text-slate-300 max-w-2xl">
+          <p className="mt-3 text-blue-100 max-w-2xl">
             Get to know Manga Vault and the services you can use.
           </p>
         </div>

@@ -32,47 +32,45 @@ export default function HomePage() {
   return (
     <main className="text-gray-900">
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div
-          className="relative overflow-hidden rounded-2xl text-white bg-blue-950 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "linear-gradient(90deg, rgba(23,37,84,0.92) 0%, rgba(23,37,84,0.75) 50%, rgba(23,37,84,0.3) 100%), url('/hero.jpg')",
-          }}
-        >
-          <div className="px-6 sm:px-10 py-14 sm:py-20 pb-24 sm:pb-28">
-            <h1 className="text-sm sm:text-base font-semibold uppercase tracking-widest text-blue-200 mb-4">
-              Home
-            </h1>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-2xl">
-              A vault of handpicked manga, ready to borrow anytime.
-            </h2>
-            <p className="mt-5 text-lg text-slate-100 max-w-xl">
-              Manga Vault keeps a curated collection to borrow, read, and
-              remember. From psychological thrillers to school romance, it all
-              lives on one digital shelf.
-            </p>
+      <section
+        className="relative text-white bg-blue-950 bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(23,37,84,0.92) 0%, rgba(23,37,84,0.75) 50%, rgba(23,37,84,0.35) 100%), url('/hero.jpg')",
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <h1 className="text-sm sm:text-base font-semibold uppercase tracking-widest text-blue-200 mb-4">
+            Home
+          </h1>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
+            A vault of handpicked manga, ready to borrow anytime.
+          </h2>
+          <p className="mt-5 text-lg text-slate-100 max-w-2xl">
+            Manga Vault keeps a curated collection to borrow, read, and
+            remember. From psychological thrillers to school romance, it all
+            lives on one digital shelf.
+          </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/catalog"
-                className="inline-block bg-white text-slate-900 hover:bg-slate-200 font-semibold px-6 py-3 rounded-lg transition"
-              >
-                Digital Catalog
-              </Link>
-              <Link
-                href="/about"
-                className="inline-block border border-white text-white hover:bg-white/10 font-semibold px-6 py-3 rounded-lg transition"
-              >
-                About & Services
-              </Link>
-            </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/catalog"
+              className="inline-block bg-white text-slate-900 hover:bg-slate-200 font-semibold px-6 py-3 rounded-lg transition"
+            >
+              Digital Catalog
+            </Link>
+            <Link
+              href="/about"
+              className="inline-block border border-white text-white hover:bg-white/10 font-semibold px-6 py-3 rounded-lg transition"
+            >
+              About & Services
+            </Link>
           </div>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {stats.map((s) => (
             <div
