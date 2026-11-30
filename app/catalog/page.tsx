@@ -11,7 +11,6 @@ interface Book {
   title: string;
   author: string;
   category: string;
-  isAvailable: boolean;
   cover: string;
 }
 
@@ -38,14 +37,14 @@ export default function CatalogPage() {
 
   return (
     <main className="text-gray-900">
-      <section className="bg-slate-900 text-white">
+      <section className="bg-gradient-to-r from-blue-950 to-blue-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             Digital Catalog
           </h1>
-          <p className="mt-3 text-slate-300 max-w-2xl">
-            Browse the full Manga Vault collection. Type a title, author, or
-            genre and the results filter as you type.
+          <p className="mt-3 text-blue-100 max-w-2xl">
+            Browse the full Manga Vault collection. Search by title, author, or
+            genre, then open any title to start reading.
           </p>
         </div>
       </section>
@@ -71,10 +70,10 @@ export default function CatalogPage() {
             filteredBooks.map((book) => (
               <BookCard
                 key={book.id}
+                id={book.id}
                 title={book.title}
                 author={book.author}
                 category={book.category}
-                isAvailable={book.isAvailable}
                 cover={book.cover}
               />
             ))

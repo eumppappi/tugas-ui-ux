@@ -9,18 +9,18 @@ const values = [
   },
   {
     title: "Friendly to every reader",
-    body: "High color contrast and accessible labels ensure readers with visual impairments can use every service.",
+    body: "High color contrast and accessible labels ensure readers with visual impairments can use every feature.",
   },
 ];
 
 const services = [
   {
-    title: "E-Book Lending",
-    body: "Borrow any title marked Available in digital form and read it anytime.",
+    title: "Read Online",
+    body: "Open any title in the built-in PDF reader and read right in your browser.",
   },
   {
-    title: "Collection Reservations",
-    body: "Reserve a title that is currently borrowed and get your turn when it returns.",
+    title: "Download for Offline",
+    body: "Save a PDF to your device so you can keep reading without a connection.",
   },
   {
     title: "Catalog Search",
@@ -28,28 +28,28 @@ const services = [
   },
   {
     title: "Librarian Support",
-    body: "Ask for reading recommendations or help with borrowing on the Contact & Help page.",
+    body: "Ask for reading recommendations or request a new title on the Contact & Help page.",
   },
 ];
 
 const hours = [
   { day: "Monday – Friday", time: "08:00 – 16:00" },
   { day: "Saturday", time: "09:00 – 13:00" },
-  { day: "Sunday & holidays", time: "Closed (catalog stays online)" },
+  { day: "Sunday & holidays", time: "Closed (the catalog stays online)" },
 ];
 
 const faq = [
   {
-    q: "Who can borrow?",
-    a: "All registered readers can borrow from the Manga Vault digital collection.",
+    q: "Do I need an account to read?",
+    a: "No. Every title in the catalog can be opened right in your browser.",
   },
   {
-    q: "How long is the loan period?",
-    a: "A title can be borrowed for 7 days and renewed as long as no other reader has reserved it.",
+    q: "What format are the titles in?",
+    a: "Titles are PDF files. You can read them in the built-in reader, open them in a new tab, or download them.",
   },
   {
-    q: "What is the difference between Available and Borrowed?",
-    a: "Available means you can borrow it right away. Borrowed means another reader has it, but you can reserve it.",
+    q: "Why does a title say its PDF has not been added yet?",
+    a: "Some titles are still being prepared. Check back soon or contact a librarian.",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function AboutPage() {
             About & Services
           </h1>
           <p className="mt-3 text-blue-100 max-w-2xl">
-            Get to know Manga Vault and the services you can use.
+            Get to know Manga Vault and what you can do here.
           </p>
         </div>
       </section>
@@ -70,14 +70,14 @@ export default function AboutPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h2 className="text-2xl font-bold text-gray-900 mb-3">About Manga Vault</h2>
         <p className="text-gray-700 max-w-3xl mb-2">
-          Manga Vault is a special digital library that manages and preserves a
-          manga collection. Unlike a general library, our focus is narrow and
+          Manga Vault is a special digital library that organizes and preserves
+          a manga collection. Unlike a general library, our focus is narrow and
           deep: one collection area, cared for closely, from psychological
           thrillers to school romance.
         </p>
         <p className="text-gray-700 max-w-3xl mb-8">
-          Our goal is simple: make manga easy to find, easy to borrow, and
-          comfortable to read for everyone.
+          Our goal is simple: make manga easy to find and comfortable to read
+          for everyone.
         </p>
 
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -105,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Opening Hours</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Support Hours</h2>
         <div className="max-w-xl bg-white border border-gray-300 rounded-lg shadow-sm divide-y divide-gray-200">
           {hours.map((h) => (
             <div key={h.day} className="flex flex-wrap justify-between gap-2 px-5 py-4">

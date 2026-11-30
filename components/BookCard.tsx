@@ -1,23 +1,25 @@
-import Button from "./Button";
+import Link from "next/link";
 
 interface BookCardProps {
+  id: number;
   title: string;
   author: string;
   category: string;
-  isAvailable: boolean;
   cover?: string;
 }
 
 export default function BookCard({
+  id,
   title,
   author,
   category,
-  isAvailable,
   cover
 }: BookCardProps) {
   return (
-    <div className="flex flex-col bg-white border border-gray-300 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow">
-      {/* Cover: blok gelap + huruf awal sebagai cadangan jika gambar belum ada */}
+    <Link
+      href={`/catalog/${id}`}
+      className="group flex flex-col bg-white border border-gray-300 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+    >
       <div className="relative aspect-[2/3] mb-4 rounded-md overflow-hidden bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
         <span aria-hidden="true" className="text-6xl font-extrabold text-white/80">
           {title.charAt(0)}
@@ -26,7 +28,7 @@ export default function BookCard({
           <div
             role="img"
             aria-label={`Cover of ${title}`}
-            className="absolute inset-0 bg-cover bg-center"
+            className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
             style={{ backgroundImage: `url('${cover}')` }}
           />
         )}
@@ -44,19 +46,9 @@ export default function BookCard({
         Author: {author}
       </p>
 
-      <div className="flex justify-between items-center border-t border-gray-100 pt-3 mt-auto">
-        <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-          isAvailable
-            ? "bg-green-800 text-white"
-            : "bg-red-800 text-white"
-        }`}>
-          {isAvailable ? "Available" : "Borrowed"}
-        </span>
-
-        <Button
-          label={isAvailable ? "Borrow E-Book" : "Reserve"}
-        />
-      </div>
-    </div>
+      <span className="mt-auto text-center font-semibold text-white bg-blue-700 group-hover:bg-blue-800 px-4 py-2 rounded-md transition">
+        Read now
+      </span>
+    </Link>
   );
 }

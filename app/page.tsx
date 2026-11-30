@@ -3,14 +3,13 @@ import BookCard from "../components/BookCard";
 import booksData from "../data/books.json";
 
 const totalCollection = booksData.length;
-const totalAvailable = booksData.filter((b) => b.isAvailable).length;
 const genres = Array.from(new Set(booksData.map((b) => b.category)));
-const featured = booksData.filter((b) => b.isAvailable).slice(0, 3);
+const featured = booksData.slice(0, 3);
 
 const stats = [
   { label: "Titles in collection", value: totalCollection },
-  { label: "Ready to borrow", value: totalAvailable },
   { label: "Genres", value: genres.length },
+  { label: "Built-in reader", value: "PDF" },
 ];
 
 const steps = [
@@ -19,12 +18,12 @@ const steps = [
     body: "Search by title, author, or genre. Results filter instantly as you type.",
   },
   {
-    title: "Borrow or reserve",
-    body: "Titles marked Available can be borrowed right away. Borrowed titles can be reserved in advance.",
+    title: "Open a title",
+    body: "Click any cover to see its genre, author, and a short synopsis.",
   },
   {
-    title: "Read anywhere",
-    body: "Access the digital collection from your phone, tablet, or laptop without visiting a reading room.",
+    title: "Read in your browser",
+    body: "Press Read now and the PDF opens in the built-in reader, no extra app needed.",
   },
 ];
 
@@ -44,10 +43,10 @@ export default function HomePage() {
             Home
           </h1>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
-            A vault of handpicked manga, ready to borrow anytime.
+            A vault of handpicked manga, ready to read anytime.
           </h2>
           <p className="mt-5 text-lg text-slate-100 max-w-2xl">
-            Manga Vault keeps a curated collection to borrow, read, and
+            Manga Vault keeps a curated collection to discover, read, and
             remember. From psychological thrillers to school romance, it all
             lives on one digital shelf.
           </p>
@@ -88,16 +87,16 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h2 className="text-2xl font-bold text-gray-900 mb-1">Featured Collection</h2>
         <p className="text-gray-700 mb-6">
-          Three titles available to borrow today.
+          Three titles to start with. Click a cover to read more.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((book) => (
             <BookCard
               key={book.id}
+              id={book.id}
               title={book.title}
               author={book.author}
               category={book.category}
-              isAvailable={book.isAvailable}
               cover={book.cover}
             />
           ))}
@@ -126,7 +125,7 @@ export default function HomePage() {
 
       {/* How it works */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">How to Borrow</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">How It Works</h2>
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {steps.map((s, i) => (
             <li key={s.title} className="bg-white border border-gray-300 rounded-lg p-6 shadow-sm">
